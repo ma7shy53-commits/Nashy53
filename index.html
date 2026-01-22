@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NASHY – Gaming Links</title>
+
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Orbitron', sans-serif;
+      background: black;
+      color: #e8fbff;
+      overflow: hidden;
+    }
+
+    /* ENTER SCREEN */
+    .enter-screen {
+      position: fixed;
+      inset: 0;
+      background: black;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 30px;
+      z-index: 9999;
+      transition: opacity .8s ease;
+    }
+
+    /* N LETTER AVATAR */
+    .enter-avatar {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      border: 3px solid #00f6ff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 90px;
+      font-weight: 700;
+      color: #00f6ff;
+      text-shadow:
+        0 0 20px #00f6ff,
+        0 0 40px #00f6ff,
+        0 0 80px rgba(0,246,255,.9);
+      box-shadow:
+        0 0 25px #00f6ff,
+        0 0 60px rgba(0,246,255,.8);
+      animation: pulse 2.5s infinite ease-in-out,
+                 rotateGlow 6s linear infinite;
+    }
+
+    @keyframes pulse {
+      0%,100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+
+    @keyframes rotateGlow {
+      from { filter: hue-rotate(0deg); }
+      to { filter: hue-rotate(360deg); }
+    }
+
+    .enter-btn {
+      font-size: 26px;
+      padding: 18px 60px;
+      border-radius: 20px;
+      border: 2px solid #00f6ff;
+      background: transparent;
+      color: #00f6ff;
+      cursor: pointer;
+      box-shadow: 0 0 30px #00f6ff;
+      transition: .3s;
+    }
+
+    .enter-btn:hover {
+      transform: scale(1.15);
+      box-shadow: 0 0 60px #00f6ff;
+    }
+
+    /* BACKGROUND VIDEO */
+    .bg {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.4) blur(1px);
+      z-index: -2;
+      transform: scale(1.08);
+    }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle, rgba(0,255,255,.25), transparent 65%);
+      z-index: -1;
+    }
+
+    /* SOUND BUTTON */
+    .sound-btn {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      border: 2px solid #00f6ff;
+      background: rgba(0,0,0,.6);
+      color: #00f6ff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      cursor: pointer;
+      box-shadow: 0 0 20px rgba(0,246,255,.7);
+      z-index: 999;
+      transition: .3s;
+    }
+
+    .sound-btn:hover {
+      transform: scale(1.15);
+      box-shadow: 0 0 40px #00f6ff;
+    }
+
+    .container {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .logo {
+      font-size: 96px;
+      color: #00f6ff;
+      text-shadow: 0 0 20px #00f6ff, 0 0 50px #00f6ff;
+    }
+
+    .subtitle {
+      letter-spacing: 2px;
+      opacity: .8;
+    }
+
+    .links {
+      display: flex;
+      gap: 18px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .links a {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      border: 2px solid #00f6ff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      color: #00f6ff;
+      text-decoration: none;
+      box-shadow: 0 0 20px rgba(0,246,255,.6);
+      transition: .3s;
+    }
+
+    .links a:hover {
+      transform: scale(1.25);
+      box-shadow: 0 0 50px #00f6ff;
+    }
+
+    footer {
+      margin-top: 30px;
+      font-size: 11px;
+      opacity: .6;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ENTER SCREEN -->
+  <div class="enter-screen" id="enterScreen">
+    <div class="enter-avatar">N</div>
+    <button class="enter-btn">ENTER</button>
+  </div>
+
+  <!-- SOUND BUTTON -->
+  <div class="sound-btn" id="soundBtn">
+    <i class="fa-solid fa-volume-xmark"></i>
+  </div>
+
+  <audio id="johnCena" src="john-cena.mp3"></audio>
+
+  <!-- BACKGROUND VIDEO -->
+  <video class="bg" id="bgVideo" autoplay muted loop playsinline>
+    <source src="background.mp4" type="video/mp4">
+  </video>
+
+  <div class="overlay"></div>
+
+  <div class="container">
+    <div class="logo">N</div>
+    <div class="subtitle">Gaming • Streaming • Entertainment</div>
+
+    <div class="links">
+      <a href="https://kick.com/nashyy53" target="_blank"><i class="fa-brands fa-kickstarter"></i></a>
+      <a href="https://www.tiktok.com/@khalednashy53" target="_blank"><i class="fa-brands fa-tiktok"></i></a>
+      <a href="https://www.facebook.com/Nashy53" target="_blank"><i class="fa-brands fa-facebook"></i></a>
+      <a href="https://www.instagram.com/khaled_nashy" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+      <a href="https://www.whatsapp.com/channel/0029VazCMZgJpe8kh5rKwB45" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+    </div>
+
+    <footer>© 2026 NASHY</footer>
+  </div>
+
+  <script>
+    const enterBtn = document.querySelector('.enter-btn');
+    const enterScreen = document.getElementById('enterScreen');
+    const sound = document.getElementById('johnCena');
+    const soundBtn = document.getElementById('soundBtn');
+    const bgVideo = document.getElementById('bgVideo');
+
+    let muted = true;
+
+    soundBtn.onclick = () => {
+      muted = !muted;
+      sound.muted = muted;
+      bgVideo.muted = muted;
+      soundBtn.innerHTML = muted
+        ? '<i class="fa-solid fa-volume-xmark"></i>'
+        : '<i class="fa-solid fa-volume-high"></i>';
+    };
+
+    enterBtn.onclick = () => {
+      if (!muted) sound.play();
+      enterScreen.style.opacity = '0';
+      enterScreen.style.pointerEvents = 'none';
+      setTimeout(() => {
+        enterScreen.style.display = 'none';
+      }, 800);
+    };
+  </script>
+
+</body>
+</html>
+
+
+
+
+
